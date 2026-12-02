@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZESTORA — A little more zest in every bite.</title>
+  <meta
+    name="description"
+    content="Discover delicious fruit-inspired snacks, chocolate-covered fruits, refreshing beverages, and artisanal fruit spreads crafted for life's little moments."
+  />
+
+  <!-- Google Fonts: Playfair Display & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS Play CDN configured with ZESTORA Design Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F7F1E5",
+            "cream-soft": "#FBF8F1",
+            "cream-deep": "#EDE3D0",
+            surface: "#FBF8F1",
+            orange: "#E6A04B",
+            "orange-hover": "#D88F37",
+            green: "#78945C",
+            "green-hover": "#657E4C",
+            red: "#C85F48",
+            "red-hover": "#B24E38",
+            espresso: "#342E28",
+            "espresso-soft": "#584F46",
+            "border-subtle": "#E2D7C5",
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "Georgia", "serif"],
+            sans: ['"DM Sans"', "system-ui", "-apple-system", "sans-serif"],
+          },
+          boxShadow: {
+            card: "0 8px 30px -12px rgba(52, 46, 40, 0.10)",
+            "card-hover": "0 18px 40px -14px rgba(52, 46, 40, 0.18)",
+            button: "0 4px 14px -4px rgba(52, 46, 40, 0.16)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f7f1e5;
+      color: #342e28;
+      font-family: "DM Sans", system-ui, sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Playfair Display", Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .section-padding {
+      padding-block: clamp(3.5rem, 6vw, 6rem);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-espresso antialiased selection:bg-orange/30 selection:text-espresso">
+
+  <!-- 1. Announcement Bar -->
+  <div id="announcement-bar" class="relative bg-espresso text-cream">
+    <div class="mx-auto flex max-w-7xl items-center justify-center gap-2 px-10 py-2.5 text-center text-xs font-medium tracking-wide sm:text-[13px]">
+      <svg class="hidden h-3.5 w-3.5 shrink-0 text-orange sm:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 19l-1.9-6.4L4 10.7l6.1-1.9L12 3z" />
+      </svg>
+      <p>
+        Free shipping across India on orders above
+        <span class="font-semibold text-orange">₹499</span> ·
+        <a href="#bestsellers" class="underline decoration-orange/60 underline-offset-4 hover:text-orange">
+          Explore the Fruit Edit
+        </a>
+      </p>
+      <button
+        type="button"
+        onclick="document.getElementById('announcement-bar').style.display='none'"
+        aria-label="Dismiss announcement"
+        class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-cream/70 transition hover:bg-cream/10 hover:text-cream"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Responsive Navigation -->
+  <header class="sticky top-0 z-40 border-b border-border-subtle bg-cream/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+      <div class="flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center lg:hidden">
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-label="Toggle mobile menu"
+            aria-expanded="false"
+            class="rounded-full p-2 text-espresso transition hover:bg-cream-deep"
+          >
+            <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Left Desktop Nav -->
+        <nav aria-label="Primary navigation" class="hidden items-center gap-7 lg:flex">
+          <a href="#bestsellers" class="text-sm font-medium text-espresso transition hover:text-red">Shop All</a>
+
+          <div class="relative group">
+            <button
+              type="button"
+              class="inline-flex items-center gap-1 text-sm font-medium text-espresso transition hover:text-red"
+            >
+              Categories
+              <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+              <div class="w-64 rounded-2xl border border-border-subtle bg-surface p-2 shadow-card-hover">
+                <a href="#categories" class="block rounded-xl px-3.5 py-2.5 hover:bg-cream-deep/60">
+                  <p class="font-serif text-sm font-semibold text-espresso">Choco Fruits</p>
+                  <p class="text-xs text-espresso-soft">Velvety cacao meets sun-ripened fruit</p>
+                </a>
+                <a href="#categories" class="block rounded-xl px-3.5 py-2.5 hover:bg-cream-deep/60">
+                  <p class="font-serif text-sm font-semibold text-espresso">Fruit Snacks</p>
+                  <p class="text-xs text-espresso-soft">Crisp, chewy &amp; naturally vibrant</p>
+                </a>
+                <a href="#categories" class="block rounded-xl px-3.5 py-2.5 hover:bg-cream-deep/60">
+                  <p class="font-serif text-sm font-semibold text-espresso">Zest Drinks</p>
+                  <p class="text-xs text-espresso-soft">Sparkling fruit refreshment</p>
+                </a>
+                <a href="#categories" class="block rounded-xl px-3.5 py-2.5 hover:bg-cream-deep/60">
+                  <p class="font-serif text-sm font-semibold text-espresso">Fruit Spreads</p>
+                  <p class="text-xs text-espresso-soft">Small-batch jars for morning rituals</p>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="#brand-story" class="text-sm font-medium text-espresso transition hover:text-red">Our Story</a>
+        </nav>
+
+        <!-- Center Brand Wordmark -->
+        <a href="#" class="group flex items-center gap-2 text-center" aria-label="ZESTORA Home">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-orange transition-transform duration-300 group-hover:scale-125"></span>
+          <span class="font-serif text-2xl font-bold tracking-[0.14em] text-espresso sm:text-[1.75rem]">ZESTORA</span>
+        </a>
+
+        <!-- Right Desktop Nav + Actions -->
+        <div class="flex items-center gap-2 sm:gap-5">
+          <div class="hidden items-center gap-7 lg:flex">
+            <a href="#journal" class="text-sm font-medium text-espresso transition hover:text-red">Journal</a>
+            <a href="#footer" class="text-sm font-medium text-espresso transition hover:text-red">Contact</a>
+          </div>
+
+          <a href="#bestsellers" aria-label="Browse products" class="rounded-full p-2 text-espresso transition hover:bg-cream-deep">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.3-4.3" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            onclick="openCart()"
+            class="relative inline-flex items-center gap-2 rounded-full border border-espresso/15 bg-surface px-3.5 py-2 text-sm font-medium text-espresso transition hover:border-espresso hover:bg-cream-deep"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" />
+            </svg>
+            <span class="hidden sm:inline">Bag</span>
+            <span id="cart-badge" class="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-orange px-1.5 text-[11px] font-semibold text-espresso">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-border-subtle bg-surface lg:hidden">
+      <div class="mx-auto max-w-7xl px-4 py-5 space-y-5 sm:px-6">
+        <div class="space-y-2">
+          <p class="px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-soft">Shop Categories</p>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="#categories" onclick="closeMobileMenu()" class="rounded-xl border border-border-subtle bg-cream px-3.5 py-2.5 font-serif text-sm font-semibold text-espresso hover:bg-cream-deep">Choco Fruits</a>
+            <a href="#categories" onclick="closeMobileMenu()" class="rounded-xl border border-border-subtle bg-cream px-3.5 py-2.5 font-serif text-sm font-semibold text-espresso hover:bg-cream-deep">Fruit Snacks</a>
+            <a href="#categories" onclick="closeMobileMenu()" class="rounded-xl border border-border-subtle bg-cream px-3.5 py-2.5 font-serif text-sm font-semibold text-espresso hover:bg-cream-deep">Zest Drinks</a>
+            <a href="#categories" onclick="closeMobileMenu()" class="rounded-xl border border-border-subtle bg-cream px-3.5 py-2.5 font-serif text-sm font-semibold text-espresso hover:bg-cream-deep">Fruit Spreads</a>
+          </div>
+        </div>
+        <nav class="flex flex-col space-y-1 border-t border-border-subtle pt-4">
+          <a href="#bestsellers" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-espresso hover:bg-cream-deep/60">Shop All</a>
+          <a href="#brand-story" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-espresso hover:bg-cream-deep/60">About Us</a>
+          <a href="#journal" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-espresso hover:bg-cream-deep/60">Journal</a>
+          <a href="#footer" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-espresso hover:bg-cream-deep/60">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 3. Hero Section -->
+    <section class="relative overflow-hidden border-b border-border-subtle bg-cream py-12 sm:py-16 lg:py-24">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-orange/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-green/12 blur-3xl"></div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div class="space-y-6 lg:col-span-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center rounded-full border border-orange/40 bg-orange/20 px-3 py-1 text-xs font-medium tracking-wide text-espresso">
+                Small-Batch Indian Fruit Treats
+              </span>
+              <span class="inline-flex items-center rounded-full border border-green/35 bg-green/15 px-3 py-1 text-xs font-medium tracking-wide text-espresso">
+                Choco Fruits · Snacks · Drinks
+              </span>
+            </div>
+
+            <h1 class="font-serif text-4xl font-semibold tracking-tight text-espresso sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]">
+              A little more zest in every bite.
+            </h1>
+
+            <p class="max-w-xl text-base leading-relaxed text-espresso-soft sm:text-lg lg:text-xl">
+              Discover delicious fruit-inspired snacks and refreshing treats made for life's little moments.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#bestsellers"
+                class="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-full bg-espresso px-8 text-base font-medium text-cream shadow-button transition hover:-translate-y-0.5 hover:bg-espresso-soft"
+              >
+                Shop Now
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="#brand-story"
+                class="inline-flex h-[3.25rem] items-center justify-center rounded-full border border-espresso/25 px-8 text-base font-medium text-espresso transition hover:border-espresso hover:bg-espresso/5"
+              >
+                Explore Our Story
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 border-t border-border-subtle pt-6 sm:max-w-md">
+              <div>
+                <p class="font-serif text-xl font-semibold text-espresso sm:text-2xl">12+</p>
+                <p class="text-xs text-espresso-soft">Fruit-led treats</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl font-semibold text-espresso sm:text-2xl">4</p>
+                <p class="text-xs text-espresso-soft">Signature ranges</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl font-semibold text-espresso sm:text-2xl">₹89+</p>
+                <p class="text-xs text-espresso-soft">Everyday pricing</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative lg:col-span-6">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border-subtle bg-cream-deep shadow-card-hover sm:aspect-[5/4]">
+              <img
+                src="./public/images/hero/zestora-hero.jpg"
+                alt="ZESTORA assortment of fresh mangoes, chocolate-dipped berries, dried fruit crisps, and chilled sparkling fruit drink"
+                class="h-full w-full object-cover"
+              />
+            </div>
+
+            <div class="mt-4 flex items-center justify-between rounded-2xl border border-border-subtle bg-surface/95 px-5 py-3.5 shadow-card backdrop-blur-sm sm:absolute sm:-bottom-5 sm:left-6 sm:right-6 sm:mt-0">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-red">Signature Pairing</p>
+                <p class="font-serif text-base font-semibold text-espresso">Choco Berry Box + Berry Fizz</p>
+              </div>
+              <a
+                href="#bestsellers"
+                class="inline-flex h-9 items-center justify-center rounded-full bg-orange px-4 text-xs font-semibold text-espresso shadow-button transition hover:bg-orange-hover sm:text-sm"
+              >
+                Explore
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Shop by Category -->
+    <section id="categories" class="section-padding bg-surface">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red">Shop by Category</p>
+            <h2 class="font-serif text-3xl font-semibold tracking-tight text-espresso sm:text-4xl lg:text-[2.75rem]">
+              Four playful ways to taste real fruit
+            </h2>
+            <p class="text-base leading-relaxed text-espresso-soft sm:text-lg">
+              From velvety chocolate-dipped berries to chilled sparkling coolers—pick your mood.
+            </p>
+          </div>
+          <a href="#bestsellers" class="inline-flex items-center gap-1.5 text-sm font-semibold text-espresso underline decoration-orange underline-offset-4 hover:text-red">
+            View all 12 treats
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="#bestsellers" class="group block overflow-hidden rounded-3xl border border-border-subtle bg-cream p-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-square overflow-hidden rounded-2xl bg-cream-deep">
+              <img src="./public/images/categories/choco-fruits.jpg" alt="Choco Fruits" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="space-y-1.5 px-1.5 pb-1.5 pt-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-espresso"></span>
+                  <h3 class="font-serif text-xl font-semibold text-espresso">Choco Fruits</h3>
+                </div>
+                <svg class="h-4 w-4 text-espresso-soft group-hover:text-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </div>
+              <p class="text-sm leading-relaxed text-espresso-soft">Hand-dipped berries and orchard mango coated in rich dark and milk chocolate.</p>
+            </div>
+          </a>
+
+          <a href="#bestsellers" class="group block overflow-hidden rounded-3xl border border-border-subtle bg-cream p-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-square overflow-hidden rounded-2xl bg-cream-deep">
+              <img src="./public/images/categories/fruit-snacks.jpg" alt="Fruit Snacks" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="space-y-1.5 px-1.5 pb-1.5 pt-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-orange"></span>
+                  <h3 class="font-serif text-xl font-semibold text-espresso">Fruit Snacks</h3>
+                </div>
+                <svg class="h-4 w-4 text-espresso-soft group-hover:text-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </div>
+              <p class="text-sm leading-relaxed text-espresso-soft">Gently dehydrated tropical bites and berry crisps made for anytime munching.</p>
+            </div>
+          </a>
+
+          <a href="#bestsellers" class="group block overflow-hidden rounded-3xl border border-border-subtle bg-cream p-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-square overflow-hidden rounded-2xl bg-cream-deep">
+              <img src="./public/images/categories/zest-drinks.jpg" alt="Zest Drinks" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="space-y-1.5 px-1.5 pb-1.5 pt-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-green"></span>
+                  <h3 class="font-serif text-xl font-semibold text-espresso">Zest Drinks</h3>
+                </div>
+                <svg class="h-4 w-4 text-espresso-soft group-hover:text-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </div>
+              <p class="text-sm leading-relaxed text-espresso-soft">Chilled, lightly sparkling Indian fruit coolers crafted for warm afternoons.</p>
+            </div>
+          </a>
+
+          <a href="#bestsellers" class="group block overflow-hidden rounded-3xl border border-border-subtle bg-cream p-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-square overflow-hidden rounded-2xl bg-cream-deep">
+              <img src="./public/images/categories/fruit-spreads.jpg" alt="Fruit Spreads" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="space-y-1.5 px-1.5 pb-1.5 pt-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-red"></span>
+                  <h3 class="font-serif text-xl font-semibold text-espresso">Fruit Spreads</h3>
+                </div>
+                <svg class="h-4 w-4 text-espresso-soft group-hover:text-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </div>
+              <p class="text-sm leading-relaxed text-espresso-soft">Chunky, fruit-forward jams and bright citrus marmalades simmered slowly.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Bestselling Products & Full Range -->
+    <section id="bestsellers" class="section-padding bg-cream">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red">Most Loved &amp; Full Range</p>
+            <h2 class="font-serif text-3xl font-semibold tracking-tight text-espresso sm:text-4xl lg:text-[2.75rem]">
+              ZESTORA fruit-inspired favourites
+            </h2>
+            <p class="text-base leading-relaxed text-espresso-soft sm:text-lg">
+              Explore all 12 treats across Choco Fruits, Fruit Snacks, Zest Drinks, and Fruit Spreads—ready to drop into your bag.
+            </p>
+          </div>
+          <div id="category-tabs" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-cat="all" class="cat-tab rounded-full bg-espresso px-4 py-2 text-xs font-semibold text-cream shadow-button transition sm:text-sm">All (12)</button>
+            <button type="button" data-cat="choco-fruits" class="cat-tab rounded-full border border-espresso/20 bg-surface px-4 py-2 text-xs font-semibold text-espresso transition hover:border-espresso sm:text-sm">Choco Fruits</button>
+            <button type="button" data-cat="fruit-snacks" class="cat-tab rounded-full border border-espresso/20 bg-surface px-4 py-2 text-xs font-semibold text-espresso transition hover:border-espresso sm:text-sm">Fruit Snacks</button>
+            <button type="button" data-cat="zest-drinks" class="cat-tab rounded-full border border-espresso/20 bg-surface px-4 py-2 text-xs font-semibold text-espresso transition hover:border-espresso sm:text-sm">Zest Drinks</button>
+            <button type="button" data-cat="fruit-spreads" class="cat-tab rounded-full border border-espresso/20 bg-surface px-4 py-2 text-xs font-semibold text-espresso transition hover:border-espresso sm:text-sm">Fruit Spreads</button>
+          </div>
+        </div>
+
+        <div id="products-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Rendered cleanly by JS from product list -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Brand Story -->
+    <section id="brand-story" class="section-padding border-y border-border-subtle bg-surface">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6">
+            <div class="aspect-[4/5] overflow-hidden rounded-[2rem] border border-border-subtle bg-cream-deep shadow-card">
+              <img
+                src="./public/images/home/brand-story.jpg"
+                alt="Fresh Indian mangoes, berries, citrus, and dark cacao prepared in small batches at ZESTORA"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-7 lg:col-span-6">
+            <div class="max-w-2xl space-y-3">
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red">Our Brand Story</p>
+              <h2 class="font-serif text-3xl font-semibold tracking-tight text-espresso sm:text-4xl lg:text-[2.75rem]">
+                Sun-ripened Indian fruit, crafted with playful restraint
+              </h2>
+              <p class="text-base leading-relaxed text-espresso-soft sm:text-lg">
+                ZESTORA began with a simple idea: everyday snacking should feel bright, tactile, and joyful—never dull or overly heavy.
+              </p>
+            </div>
+
+            <div class="space-y-4 text-base leading-relaxed text-espresso-soft">
+              <p>
+                Inspired by India's vibrant orchards—from golden Alphonso mangoes to crisp berries and fragrant citrus—we pair real fruit textures with rich cacao, gentle dehydration, and sparkling botanical infusions.
+              </p>
+              <p>
+                Whether you're packing a snack for campus, reaching for an afternoon cooler at your desk, or sending a thoughtful gift box, every ZESTORA jar and pouch is designed to bring a little more zest to the moment.
+              </p>
+            </div>
+
+            <div class="grid gap-4 pt-2 sm:grid-cols-2">
+              <div class="rounded-2xl border border-border-subtle bg-cream p-4">
+                <p class="font-serif text-lg font-semibold text-espresso">Fruit-First Recipes</p>
+                <p class="mt-1 text-sm text-espresso-soft">Bright, recognisable fruit flavours at the heart of every bite and sip.</p>
+              </div>
+              <div class="rounded-2xl border border-border-subtle bg-cream p-4">
+                <p class="font-serif text-lg font-semibold text-espresso">Gift-Ready Craft</p>
+                <p class="mt-1 text-sm text-espresso-soft">Playful packaging made for sharing, celebrating, and everyday treat rituals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Promotional Banner -->
+    <section class="section-padding bg-cream">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div class="overflow-hidden rounded-[2rem] bg-espresso text-cream shadow-card-hover">
+          <div class="grid items-center gap-8 lg:grid-cols-12">
+            <div class="space-y-5 p-8 sm:p-12 lg:col-span-7 lg:p-14">
+              <span class="inline-flex items-center rounded-full bg-orange px-3 py-1 text-xs font-semibold tracking-wide text-espresso">
+                Gifting Season Pick
+              </span>
+              <h2 class="font-serif text-3xl font-semibold tracking-tight text-cream sm:text-4xl lg:text-5xl">
+                Curated fruit &amp; chocolate boxes made to share
+              </h2>
+              <p class="max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg">
+                Build an irresistible hamper with Choco Berry Box, Golden Mango Bites, and Berry Fizz—enjoy free shipping across India on orders above ₹499.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#bestsellers" class="inline-flex h-[3.25rem] items-center justify-center rounded-full bg-orange px-8 text-base font-semibold text-espresso shadow-button transition hover:bg-orange-hover">
+                  Shop Gift-Worthy Treats
+                </a>
+                <a href="#categories" class="inline-flex h-[3.25rem] items-center justify-center rounded-full border border-cream/30 px-8 text-base font-medium text-cream transition hover:border-cream hover:bg-cream/10">
+                  Browse Choco Fruits
+                </a>
+              </div>
+            </div>
+            <div class="aspect-[4/3] w-full overflow-hidden lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[380px]">
+              <img
+                src="./public/images/home/gift-collection.jpg"
+                alt="ZESTORA curated gift hamper featuring chocolate fruits, dried mango, jam jar, and sparkling fruit drink"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Featured Collections -->
+    <section class="section-padding bg-surface">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
+        <div class="max-w-2xl space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red">Featured Collections</p>
+          <h2 class="font-serif text-3xl font-semibold tracking-tight text-espresso sm:text-4xl lg:text-[2.75rem]">
+            Curated edits for every craving
+          </h2>
+          <p class="text-base leading-relaxed text-espresso-soft sm:text-lg">
+            Thoughtful combinations of snacks, spreads, and coolers grouped around how you actually enjoy them.
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          <a href="#bestsellers" class="group flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-cream transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-cream-deep">
+              <img src="./public/images/home/gift-collection.jpg" alt="Elegant chocolate-dipped strawberry gift box — a ZESTORA curated gifting hamper" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between space-y-4 p-6">
+              <div class="space-y-2.5">
+                <span class="inline-flex items-center rounded-full border border-orange/40 bg-orange/20 px-3 py-1 text-xs font-medium text-espresso">Curated Gifting</span>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">The Zestora Gift Edit</h3>
+                <p class="text-sm leading-relaxed text-espresso-soft">Thoughtfully packed chocolate fruits, tropical snacks, and spreads ready for birthdays, festive dinners, and thank-you notes.</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-espresso group-hover:text-red">Explore Collection →</span>
+            </div>
+          </a>
+
+          <a href="#categories" class="group flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-cream transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-cream-deep">
+              <img src="./public/images/home/orange-cooler-pexels.jpg" alt="Refreshing sparkling mint lime beverage — ZESTORA Afternoon Cooler Ritual" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between space-y-4 p-6">
+              <div class="space-y-2.5">
+                <span class="inline-flex items-center rounded-full border border-green/35 bg-green/15 px-3 py-1 text-xs font-medium text-espresso">Zest Drinks</span>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Afternoon Cooler Ritual</h3>
+                <p class="text-sm leading-relaxed text-espresso-soft">Lightly sparkling mango, orange, and berry refreshments crafted to brighten study breaks and sunny weekends.</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-espresso group-hover:text-red">Explore Collection →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Testimonials (Sample Showcase Quotes) -->
+    <section class="section-padding border-y border-border-subtle bg-cream-deep/55">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red">Community Notes</p>
+            <h2 class="font-serif text-3xl font-semibold tracking-tight text-espresso sm:text-4xl lg:text-[2.75rem]">
+              How snack lovers enjoy ZESTORA
+            </h2>
+            <p class="text-base leading-relaxed text-espresso-soft sm:text-lg">
+              Sample demonstration quotes illustrating how our treats fit into everyday routines and gifting.
+            </p>
+          </div>
+          <span class="inline-flex items-center self-start rounded-full border border-border-subtle bg-cream-deep px-3 py-1 text-xs font-medium text-espresso sm:self-auto">
+            Sample Showcase Quotes
+          </span>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <figure class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface p-7 shadow-card">
+            <blockquote class="font-serif text-lg leading-relaxed text-espresso">
+              “The Choco Berry Box disappeared in one evening with friends. Crisp berries under dark chocolate feels so thoughtfully balanced.”
+            </blockquote>
+            <figcaption class="mt-6 border-t border-border-subtle pt-4 text-sm">
+              <p class="font-semibold text-espresso">Ananya K. · Bengaluru</p>
+              <p class="text-xs text-espresso-soft">Picked: Choco Berry Box</p>
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface p-7 shadow-card">
+            <blockquote class="font-serif text-lg leading-relaxed text-espresso">
+              “Golden Mango Bites are my go-to desk snack between classes. Bright, chewy, and packed with real mango flavour.”
+            </blockquote>
+            <figcaption class="mt-6 border-t border-border-subtle pt-4 text-sm">
+              <p class="font-semibold text-espresso">Rohan M. · Mumbai</p>
+              <p class="text-xs text-espresso-soft">Picked: Golden Mango Bites</p>
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface p-7 shadow-card">
+            <blockquote class="font-serif text-lg leading-relaxed text-espresso">
+              “Paired Berry Fizz and Strawberry Bliss Jam for a Sunday brunch spread—everybody asked where the jars came from.”
+            </blockquote>
+            <figcaption class="mt-6 border-t border-border-subtle pt-4 text-sm">
+              <p class="font-semibold text-espresso">Meera S. · New Delhi</p>
+              <p class="text-xs text-espresso-soft">Picked: Strawberry Bliss Jam</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Blog Previews -->
+    <section id="journal" class="section-padding bg-surface">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red">The Zestora Journal</p>
+            <h2 class="font-serif text-3xl font-semibold tracking-tight text-espresso sm:text-4xl lg:text-[2.75rem]">
+              Stories, pairings &amp; bright snack ideas
+            </h2>
+            <p class="text-base leading-relaxed text-espresso-soft sm:text-lg">
+              Editorial notes from our kitchen studio on fruit craft, chocolate pairings, and seasonal drinks.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="group flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-cream transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-[16/10] overflow-hidden bg-cream-deep">
+              <img src="./public/images/blog/dried-fruits-guide.jpg" alt="Five Creative Ways to Enjoy Dried Fruits" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between space-y-4 p-6">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center rounded-full border border-green/35 bg-green/15 px-3 py-1 text-xs font-medium text-espresso">Snacking Ideas</span>
+                  <span class="text-xs text-espresso-soft">4 min read</span>
+                </div>
+                <h3 class="font-serif text-xl font-semibold leading-snug text-espresso">Five Creative Ways to Enjoy Dried Fruits</h3>
+                <p class="text-sm leading-relaxed text-espresso-soft">From crisp yogurt parfaits to spiced trail mixes, discover playful everyday ways to bring dried mango and berry crisps to your table.</p>
+              </div>
+              <span class="text-sm font-semibold text-espresso group-hover:text-red">Read Article →</span>
+            </div>
+          </article>
+
+          <article class="group flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-cream transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-[16/10] overflow-hidden bg-cream-deep">
+              <img src="./public/images/blog/chocolate-fruit-pairing.jpg" alt="The Art of Pairing Chocolate and Fruits" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between space-y-4 p-6">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center rounded-full border border-green/35 bg-green/15 px-3 py-1 text-xs font-medium text-espresso">Craft &amp; Flavour</span>
+                  <span class="text-xs text-espresso-soft">5 min read</span>
+                </div>
+                <h3 class="font-serif text-xl font-semibold leading-snug text-espresso">The Art of Pairing Chocolate and Fruits</h3>
+                <p class="text-sm leading-relaxed text-espresso-soft">Why bright acidity from strawberries and tropical mango makes dark and milk cacao sing—plus tips for building a tasting platter.</p>
+              </div>
+              <span class="text-sm font-semibold text-espresso group-hover:text-red">Read Article →</span>
+            </div>
+          </article>
+
+          <article class="group flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-cream transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+            <div class="aspect-[16/10] overflow-hidden bg-cream-deep">
+              <img src="./public/images/blog/summer-fruit-drinks.jpg" alt="Refreshing Fruit Drinks for Summer" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between space-y-4 p-6">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center rounded-full border border-green/35 bg-green/15 px-3 py-1 text-xs font-medium text-espresso">Beverages</span>
+                  <span class="text-xs text-espresso-soft">3 min read</span>
+                </div>
+                <h3 class="font-serif text-xl font-semibold leading-snug text-espresso">Refreshing Fruit Drinks for Summer</h3>
+                <p class="text-sm leading-relaxed text-espresso-soft">Chilled glassware, citrus wheels, and sparkling berry coolers: simple hosting ideas for warm Indian afternoons.</p>
+              </div>
+              <span class="text-sm font-semibold text-espresso group-hover:text-red">Read Article →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Newsletter Subscription -->
+    <section class="section-padding bg-cream">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10">
+        <div class="rounded-[2rem] border border-border-subtle bg-cream-deep/75 px-6 py-10 text-center shadow-card sm:px-12 sm:py-14">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red">Join the Zest Club</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-espresso sm:text-4xl">
+            Fresh drops, seasonal recipes &amp; playful perks
+          </h2>
+          <p class="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-espresso-soft sm:text-base">
+            Be the first to hear when new fruit-inspired batches and gift boxes arrive. (Demonstration signup—no real emails are stored.)
+          </p>
+
+          <form id="newsletter-form" class="mx-auto mt-7 flex max-w-md flex-col gap-3 sm:flex-row">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="h-12 flex-1 rounded-full border border-espresso/20 bg-surface px-5 text-sm text-espresso placeholder:text-espresso-soft/70 focus:border-espresso focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="inline-flex h-12 items-center justify-center rounded-full bg-espresso px-8 text-base font-medium text-cream shadow-button transition hover:bg-espresso-soft"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p id="newsletter-success" class="mt-5 hidden inline-flex items-center gap-2 rounded-full border border-green/40 bg-green/15 px-5 py-2.5 text-sm font-medium text-espresso">
+            Thanks for joining the Zest Club! (Demo confirmation)
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer id="footer" class="border-t border-espresso/10 bg-espresso text-cream">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-4">
+          <a href="#" class="inline-flex items-center gap-2.5">
+            <span class="inline-block h-3 w-3 rounded-full bg-orange"></span>
+            <span class="font-serif text-2xl font-bold tracking-[0.14em] text-cream">ZESTORA</span>
+          </a>
+          <p class="max-w-sm text-sm leading-relaxed text-cream/80">
+            A little more zest in every bite. Contemporary Indian fruit-inspired treats—chocolate-covered fruits, crisp snacks, sparkling coolers, and small-batch spreads crafted for life's little moments.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://www.instagram.com/shabina_kadiwalaa/" target="_blank" rel="noopener noreferrer" aria-label="ZESTORA on Instagram" class="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream transition hover:border-orange hover:bg-orange hover:text-espresso">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61597172486777" target="_blank" rel="noopener noreferrer" aria-label="ZESTORA on Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream transition hover:border-orange hover:bg-orange hover:text-espresso">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-4 lg:col-span-2">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-orange">Shop</h3>
+          <ul class="space-y-2.5 text-sm text-cream/80">
+            <li><a href="#bestsellers" class="hover:text-orange">All Products</a></li>
+            <li><a href="#categories" class="hover:text-orange">Choco Fruits</a></li>
+            <li><a href="#categories" class="hover:text-orange">Fruit Snacks</a></li>
+            <li><a href="#categories" class="hover:text-orange">Zest Drinks</a></li>
+            <li><a href="#categories" class="hover:text-orange">Fruit Spreads</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-4 lg:col-span-2">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-orange">Explore</h3>
+          <ul class="space-y-2.5 text-sm text-cream/80">
+            <li><a href="#brand-story" class="hover:text-orange">About Us</a></li>
+            <li><a href="#journal" class="hover:text-orange">Zestora Journal</a></li>
+            <li><a href="#footer" class="hover:text-orange">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-4 lg:col-span-4">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-orange">Studio &amp; Support (Demo)</h3>
+          <p class="flex items-center gap-2.5 text-sm text-cream/80">
+            <svg class="h-4 w-4 shrink-0 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <a href="mailto:shabinakadiwalaa652@gmail.com" class="transition hover:text-orange">shabinakadiwalaa652@gmail.com</a>
+          </p>
+          <p class="flex items-center gap-2.5 text-sm text-cream/80">
+            <svg class="h-4 w-4 shrink-0 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <a href="tel:6359270904" class="transition hover:text-orange">6359270904</a>
+          </p>
+          <p class="text-sm text-cream/80">Crafted in India · Fictional demonstration storefront for ZESTORA.</p>
+          <p class="text-xs text-cream/60">Prices displayed in Indian Rupees (₹). Checkout &amp; orders are for demonstration only.</p>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-cream/15 pt-8 text-xs text-cream/65 sm:flex-row sm:items-center">
+        <p>© 2026 ZESTORA. Fictional Brand Showcase.</p>
+        <div class="flex flex-wrap items-center gap-6">
+          <span>Privacy Policy</span>
+          <span>Terms &amp; Conditions</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div onclick="closeCart()" class="fixed inset-0 bg-espresso/45 backdrop-blur-[2px]"></div>
+    <aside class="relative z-10 flex h-full w-full max-w-md flex-col bg-cream shadow-2xl">
+      <div class="flex items-center justify-between border-b border-border-subtle px-6 py-5">
+        <div class="flex items-center gap-2.5">
+          <h2 class="font-serif text-xl font-semibold text-espresso">Your Zest Bag</h2>
+          <span id="drawer-count" class="rounded-full bg-orange/25 px-2.5 py-0.5 text-xs font-semibold text-espresso">0</span>
+        </div>
+        <button type="button" onclick="closeCart()" aria-label="Close cart" class="rounded-full p-2 text-espresso-soft hover:bg-cream-deep hover:text-espresso">
+          ✕
+        </button>
+      </div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+      <div id="cart-footer" class="hidden border-t border-border-subtle bg-surface px-6 py-5 space-y-4">
+        <div class="flex justify-between text-base font-semibold text-espresso">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <p class="text-xs text-espresso-soft">Free India shipping on orders above ₹499. Demo bag persisted in LocalStorage.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: "prod-choco-berry-box", category: "choco-fruits", name: "Choco Berry Box", categoryName: "Choco Fruits", weight: "180 g", price: 399, badge: "Bestseller", description: "Assorted freeze-dried strawberries and berries enrobed in rich 64% dark & silky milk chocolate.", image: "./public/images/products/choco-berry-box.jpg" },
+      { id: "prod-dark-choco-strawberry", category: "choco-fruits", name: "Dark Choco Strawberry", categoryName: "Choco Fruits", weight: "150 g", price: 349, badge: "", description: "Whole crisp strawberries coated in intense 70% single-origin dark chocolate.", image: "./public/images/products/dark-choco-strawberry.jpg" },
+
+      { id: "prod-golden-mango-bites", category: "fruit-snacks", name: "Golden Mango Bites", categoryName: "Fruit Snacks", weight: "120 g", price: 199, badge: "Fan Favourite", description: "Chewy, sun-kissed Alphonso mango cubes gently dried to lock in vibrant tropical sweetness.", image: "./public/images/products/golden-mango-bites.jpg" },
+      { id: "prod-strawberry-crisps", category: "fruit-snacks", name: "Strawberry Crisps", categoryName: "Fruit Snacks", weight: "80 g", price: 229, badge: "", description: "Feather-light freeze-dried strawberry slices with concentrated berry tang and crunch.", image: "./public/images/products/strawberry-crisps.jpg" },
+      { id: "prod-pineapple-crunch", category: "fruit-snacks", name: "Pineapple Crunch", categoryName: "Fruit Snacks", weight: "100 g", price: 179, badge: "", description: "Golden sun-dried pineapple rings with a zesty sweet-tart finish.", image: "./public/images/products/pineapple-crunch.jpg" },
+
+      { id: "prod-mango-splash", category: "zest-drinks", name: "Mango Splash", categoryName: "Zest Drinks", weight: "250 ml", price: 99, badge: "", description: "Chilled Alphonso mango refresher lifted with a crisp splash of lime.", image: "./public/images/products/mango-splash.jpg" },
+      { id: "prod-orange-burst", category: "zest-drinks", name: "Orange Burst", categoryName: "Zest Drinks", weight: "250 ml", price: 89, badge: "", description: "Sparkling Nagpur-style sweet orange cooler with bright peel aroma.", image: "./public/images/products/orange-burst.jpg" },
+      { id: "prod-berry-fizz", category: "zest-drinks", name: "Berry Fizz", categoryName: "Zest Drinks", weight: "250 ml", price: 119, badge: "Chilled Pick", description: "Sparkling crushed-berry cooler with a crisp botanical finish and zero heaviness.", image: "./public/images/products/berry-fizz.jpg" },
+      { id: "prod-tropical-cooler", category: "zest-drinks", name: "Tropical Cooler", categoryName: "Zest Drinks", weight: "250 ml", price: 109, badge: "", description: "Lightly sparkling pineapple, passionfruit, and lime cooler in a glass bottle.", image: "./public/images/products/tropical-cooler.jpg" },
+
+      { id: "prod-strawberry-bliss-jam", category: "fruit-spreads", name: "Strawberry Bliss Jam", categoryName: "Fruit Spreads", weight: "220 g", price: 249, badge: "Small Batch", description: "Chunky Mahabaleshwar-inspired strawberry preserve simmered in small batches with lemon zest.", image: "./public/images/products/strawberry-bliss-jam.jpg" },
+      { id: "prod-mixed-berry-spread", category: "fruit-spreads", name: "Mixed Berry Spread", categoryName: "Fruit Spreads", weight: "220 g", price: 279, badge: "", description: "Deep ruby preserve bursting with blackberries, blueberries, and raspberries.", image: "./public/images/products/mixed-berry-spread.jpg" },
+      { id: "prod-citrus-marmalade", category: "fruit-spreads", name: "Citrus Marmalade", categoryName: "Fruit Spreads", weight: "220 g", price: 199, badge: "", description: "Bright, bittersweet orange and lime peel marmalade simmered to glossy perfection.", image: "./public/images/products/citrus-marmalade.jpg" }
+    ];
+
+    let activeFilter = "all";
+    let cart = JSON.parse(localStorage.getItem("zestora-html-cart") || "[]");
+
+    function formatINR(n) {
+      return "₹" + n.toLocaleString("en-IN");
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const list = activeFilter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === activeFilter);
+      grid.innerHTML = list.map(p => `
+        <article class="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface p-3.5 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+          <div class="relative aspect-square overflow-hidden rounded-2xl bg-cream-deep">
+            <img src="${p.image}" alt="${p.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            ${p.badge ? `<div class="absolute left-3 top-3"><span class="inline-flex items-center rounded-full border border-orange/40 bg-surface/95 px-3 py-1 text-xs font-medium text-espresso shadow-sm">${p.badge}</span></div>` : ""}
+          </div>
+          <div class="flex flex-1 flex-col justify-between space-y-4 px-1.5 pb-1.5 pt-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs text-espresso-soft">
+                <span class="font-medium uppercase tracking-wider text-green">${p.categoryName}</span>
+                <span>${p.weight}</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-espresso">${p.name}</h3>
+              <p class="text-sm leading-relaxed text-espresso-soft">${p.description}</p>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-t border-border-subtle pt-3">
+              <p class="font-serif text-xl font-bold text-espresso">${formatINR(p.price)}</p>
+              <button type="button" onclick="addToCart('${p.id}')" class="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-espresso px-4 text-xs font-medium text-cream shadow-button transition hover:bg-espresso-soft sm:text-sm">
+                Add +
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".cat-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.cat;
+        document.querySelectorAll(".cat-tab").forEach(b => {
+          const isActive = b.dataset.cat === activeFilter;
+          b.className = isActive
+            ? "cat-tab rounded-full bg-espresso px-4 py-2 text-xs font-semibold text-cream shadow-button transition sm:text-sm"
+            : "cat-tab rounded-full border border-espresso/20 bg-surface px-4 py-2 text-xs font-semibold text-espresso transition hover:border-espresso sm:text-sm";
+        });
+        renderProducts();
+      });
+    });
+
+    function saveCart() {
+      localStorage.setItem("zestora-html-cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...product, qty: 1 });
+      saveCart();
+      openCart();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cart-badge").textContent = totalQty;
+      document.getElementById("drawer-count").textContent = totalQty;
+
+      const container = document.getElementById("cart-items-container");
+      const footer = document.getElementById("cart-footer");
+
+      if (cart.length === 0) {
+        footer.classList.add("hidden");
+        container.innerHTML = `<div class="flex h-full flex-col items-center justify-center text-center py-16">
+          <p class="font-serif text-xl font-semibold text-espresso">Your bag is empty</p>
+          <p class="mt-2 max-w-xs text-sm text-espresso-soft">Explore our chocolate-covered fruits, vibrant snacks, and sparkling coolers.</p>
+        </div>`;
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      document.getElementById("cart-subtotal").textContent = formatINR(subtotal);
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-4 rounded-2xl border border-border-subtle bg-surface p-3.5">
+          <img src="${item.image}" alt="${item.name}" class="h-20 w-20 shrink-0 rounded-xl object-cover bg-cream-deep" />
+          <div class="flex flex-1 flex-col justify-between">
+            <div>
+              <p class="font-serif text-base font-semibold text-espresso">${item.name}</p>
+              <p class="text-xs text-espresso-soft">${item.weight}</p>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-cream px-2 py-0.5 text-xs font-semibold">
+                <button type="button" onclick="changeQty('${item.id}', -1)" class="px-1">−</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="changeQty('${item.id}', 1)" class="px-1">+</button>
+              </div>
+              <p class="text-sm font-semibold text-espresso">${formatINR(item.price * item.qty)}</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      const el = document.getElementById("cart-drawer");
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeCart() {
+      const el = document.getElementById("cart-drawer");
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    function closeMobileMenu() {
+      mobileMenu.classList.add("hidden");
+      document.getElementById("menu-icon-open").classList.remove("hidden");
+      document.getElementById("menu-icon-close").classList.add("hidden");
+    }
+    mobileBtn.addEventListener("click", () => {
+      const hidden = mobileMenu.classList.toggle("hidden");
+      document.getElementById("menu-icon-open").classList.toggle("hidden", !hidden);
+      document.getElementById("menu-icon-close").classList.toggle("hidden", hidden);
+    });
+
+    document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("newsletter-form").classList.add("hidden");
+      document.getElementById("newsletter-success").classList.remove("hidden");
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

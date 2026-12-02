@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Colour Palette */
+  --zestora-cream: #f7f1e5;
+  --zestora-cream-soft: #fbf8f1;
+  --zestora-cream-deep: #ede3d0;
+  --zestora-orange: #e6a04b;
+  --zestora-orange-hover: #d88f37;
+  --zestora-green: #78945c;
+  --zestora-green-hover: #657e4c;
+  --zestora-red: #c85f48;
+  --zestora-red-hover: #b24e38;
+  --zestora-espresso: #342e28;
+  --zestora-espresso-soft: #584f46;
+  --zestora-border: #e2d7c5;
+
+  /* Semantic Tokens */
+  --background: var(--zestora-cream);
+  --foreground: var(--zestora-espresso);
+  --surface: var(--zestora-cream-soft);
+  --surface-muted: var(--zestora-cream-deep);
+  --border-subtle: var(--zestora-border);
+
+  /* Radii & Shadows */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 8px 30px -12px rgba(52, 46, 40, 0.1);
+  --shadow-card-hover: 0 18px 40px -14px rgba(52, 46, 40, 0.18);
+  --shadow-button: 0 4px 14px -4px rgba(52, 46, 40, 0.16);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-cream: var(--zestora-cream);
+  --color-cream-soft: var(--zestora-cream-soft);
+  --color-cream-deep: var(--zestora-cream-deep);
+  --color-orange: var(--zestora-orange);
+  --color-orange-hover: var(--zestora-orange-hover);
+  --color-green: var(--zestora-green);
+  --color-green-hover: var(--zestora-green-hover);
+  --color-red: var(--zestora-red);
+  --color-red-hover: var(--zestora-red-hover);
+  --color-espresso: var(--zestora-espresso);
+  --color-espresso-soft: var(--zestora-espresso-soft);
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-button: var(--shadow-button);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    color: var(--zestora-espresso);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background-color: rgba(230, 160, 75, 0.28);
+    color: var(--zestora-espresso);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-padding {
+    padding-block: clamp(3.5rem, 6vw, 6rem);
+  }
+
+  .card-surface {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+}
