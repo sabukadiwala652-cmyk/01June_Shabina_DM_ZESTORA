@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
+import Script from "next/script";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { CartDrawer } from "@/components/layout/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
@@ -41,6 +42,16 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${dmSans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-cream text-espresso font-sans antialiased">
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-T7R5R6G4"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         <AnnouncementBar />
         <Navbar />
         <CartDrawer />
