@@ -1,7 +1,6 @@
 "use client";
 
 import { ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { Container } from "@/components/ui/Container";
@@ -20,7 +19,6 @@ export function Navbar() {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const items = useCartStore((state) => state.items);
   const openCart = useCartStore((state) => state.openCart);
-  const shouldReduceMotion = useReducedMotion();
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -77,35 +75,27 @@ export function Navbar() {
                 />
               </button>
 
-              <AnimatePresence>
-                {categoriesOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
-                    className="absolute left-0 top-full pt-3"
-                  >
-                    <div className="w-64 rounded-2xl border border-border-subtle bg-surface p-2 shadow-card-hover">
-                      {HOME_CATEGORIES.map((cat) => (
-                        <Link
-                          key={cat.slug}
-                          href={`/shop/${cat.slug}`}
-                          onClick={() => setCategoriesOpen(false)}
-                          className="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-cream-deep/60"
-                        >
-                          <p className="font-serif text-sm font-semibold text-espresso">
-                            {cat.name}
-                          </p>
-                          <p className="font-sans text-xs text-espresso-soft">
-                            {cat.tagline}
-                          </p>
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {categoriesOpen && (
+                <div className="absolute left-0 top-full pt-3">
+                  <div className="w-64 rounded-2xl border border-border-subtle bg-surface p-2 shadow-card-hover">
+                    {HOME_CATEGORIES.map((cat) => (
+                      <Link
+                        key={cat.slug}
+                        href={`/shop/${cat.slug}`}
+                        onClick={() => setCategoriesOpen(false)}
+                        className="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-cream-deep/60"
+                      >
+                        <p className="font-serif text-sm font-semibold text-espresso">
+                          {cat.name}
+                        </p>
+                        <p className="font-sans text-xs text-espresso-soft">
+                          {cat.tagline}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             <Link
@@ -170,53 +160,45 @@ export function Navbar() {
       </Container>
 
       {/* Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
-            className="overflow-hidden border-t border-border-subtle bg-surface lg:hidden"
-          >
-            <Container className="py-5 space-y-5">
-              <div className="space-y-1">
-                <p className="px-3 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-soft">
-                  Shop Categories
-                </p>
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  {HOME_CATEGORIES.map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      href={`/shop/${cat.slug}`}
-                      onClick={() => setMobileOpen(false)}
-                      className="rounded-xl border border-border-subtle bg-cream px-3.5 py-2.5 font-serif text-sm font-semibold text-espresso transition-colors hover:bg-cream-deep"
-                    >
-                      {cat.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <nav
-                aria-label="Mobile navigation"
-                className="flex flex-col space-y-1 border-t border-border-subtle pt-4"
-              >
-                {navLinks.map((link) => (
+      {mobileOpen && (
+        <div className="overflow-hidden border-t border-border-subtle bg-surface lg:hidden">
+          <Container className="py-5 space-y-5">
+            <div className="space-y-1">
+              <p className="px-3 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso-soft">
+                Shop Categories
+              </p>
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                {HOME_CATEGORIES.map((cat) => (
                   <Link
-                    key={link.href}
-                    href={link.href}
+                    key={cat.slug}
+                    href={`/shop/${cat.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-3 py-2.5 font-sans text-base font-medium text-espresso transition-colors hover:bg-cream-deep/60"
+                    className="rounded-xl border border-border-subtle bg-cream px-3.5 py-2.5 font-serif text-sm font-semibold text-espresso transition-colors hover:bg-cream-deep"
                   >
-                    {link.label}
+                    {cat.name}
                   </Link>
                 ))}
-              </nav>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </div>
+            </div>
+
+            <nav
+              aria-label="Mobile navigation"
+              className="flex flex-col space-y-1 border-t border-border-subtle pt-4"
+            >
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-xl px-3 py-2.5 font-sans text-base font-medium text-espresso transition-colors hover:bg-cream-deep/60"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </Container>
+        </div>
+      )}
     </header>
   );
 }

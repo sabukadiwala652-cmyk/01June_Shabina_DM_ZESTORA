@@ -9,7 +9,7 @@ export const HOME_CATEGORIES: ProductCategory[] = [
     description:
       "Hand-dipped berries and orchard mango coated in rich dark and milk chocolate.",
     accentColor: "espresso",
-    image: "/images/categories/choco-fruits.jpg",
+    image: ".webp",
   },
   {
     slug: "fruit-snacks",
@@ -18,7 +18,7 @@ export const HOME_CATEGORIES: ProductCategory[] = [
     description:
       "Gently dehydrated tropical bites and berry crisps made for anytime munching.",
     accentColor: "orange",
-    image: "/images/categories/fruit-snacks.jpg",
+    image: ".webp",
   },
   {
     slug: "zest-drinks",
@@ -27,7 +27,7 @@ export const HOME_CATEGORIES: ProductCategory[] = [
     description:
       "Chilled, lightly sparkling Indian fruit coolers crafted for warm afternoons.",
     accentColor: "green",
-    image: "/images/categories/zest-drinks.jpg",
+    image: ".webp",
   },
   {
     slug: "fruit-spreads",
@@ -36,7 +36,7 @@ export const HOME_CATEGORIES: ProductCategory[] = [
     description:
       "Chunky, fruit-forward jams and bright citrus marmalades simmered slowly.",
     accentColor: "red",
-    image: "/images/categories/fruit-spreads.jpg",
+    image: ".webp",
   },
 ];
 
@@ -60,7 +60,7 @@ export const ALL_PRODUCTS: Product[] = [
     inStock: true,
     isBestseller: true,
     badge: "Bestseller",
-    images: ["/images/products/choco-berry-box.jpg"],
+    images: [".webp"],
     relatedSlugs: ["dark-choco-strawberry", "berry-choco-crunch"],
   },
   {
@@ -79,7 +79,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Freeze-Dried Strawberries", "70% Dark Chocolate", "Cocoa Butter"],
     allergens: ["May contain traces of milk and tree nuts"],
     inStock: true,
-    images: ["/images/products/dark-choco-strawberry.jpg"],
+    images: [".webp"],
     relatedSlugs: ["choco-berry-box", "strawberry-bliss-jam"],
   },
   {
@@ -99,7 +99,7 @@ export const ALL_PRODUCTS: Product[] = [
     allergens: ["Contains Milk", "May contain traces of tree nuts"],
     inStock: true,
     badge: "New",
-    images: ["/images/products/choco-mango-bites.jpg"],
+    images: [".webp"],
     relatedSlugs: ["golden-mango-bites", "berry-choco-crunch"],
   },
   {
@@ -118,7 +118,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Mixed Berries", "Dark Chocolate", "Puffed Rice", "Cocoa Butter"],
     allergens: ["Contains Gluten", "Contains Milk", "May contain tree nuts"],
     inStock: true,
-    images: ["/images/products/berry-choco-crunch.jpg"],
+    images: [".webp"],
     relatedSlugs: ["choco-berry-box", "dark-choco-strawberry"],
   },
 
@@ -141,7 +141,7 @@ export const ALL_PRODUCTS: Product[] = [
     inStock: true,
     isBestseller: true,
     badge: "Fan Favourite",
-    images: ["/images/products/golden-mango-bites.jpg"],
+    images: [".webp"],
     relatedSlugs: ["tropical-fruit-mix", "mango-splash"],
   },
   {
@@ -160,7 +160,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Mango", "Pineapple", "Papaya", "Coconut Flakes"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/tropical-fruit-mix.jpg"],
+    images: [".webp"],
     relatedSlugs: ["golden-mango-bites", "pineapple-crunch"],
   },
   {
@@ -179,7 +179,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["100% Sliced Strawberries"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/strawberry-crisps.jpg"],
+    images: [".webp"],
     relatedSlugs: ["dark-choco-strawberry", "strawberry-bliss-jam"],
   },
   {
@@ -198,7 +198,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Pineapple", "Pinch of Sea Salt"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/pineapple-crunch.jpg"],
+    images: [".webp"],
     relatedSlugs: ["tropical-fruit-mix", "tropical-cooler"],
   },
 
@@ -219,7 +219,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Water", "Mango Puree", "Lime Juice", "Cane Sugar"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/mango-splash.jpg"],
+    images: [".webp"],
     relatedSlugs: ["orange-burst", "tropical-cooler"],
   },
   {
@@ -238,7 +238,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Sparkling Water", "Orange Juice", "Natural Citrus Oil"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/orange-burst.jpg"],
+    images: [".webp"],
     relatedSlugs: ["mango-splash", "citrus-marmalade"],
   },
   {
@@ -259,7 +259,7 @@ export const ALL_PRODUCTS: Product[] = [
     inStock: true,
     isBestseller: true,
     badge: "Chilled Pick",
-    images: ["/images/products/berry-fizz.jpg"],
+    images: [".webp"],
     relatedSlugs: ["tropical-cooler", "mixed-berry-spread"],
   },
   {
@@ -278,7 +278,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Sparkling Water", "Pineapple Juice", "Passionfruit", "Lime"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/tropical-cooler.jpg"],
+    images: [".webp"],
     relatedSlugs: ["mango-splash", "berry-fizz"],
   },
 
@@ -301,7 +301,7 @@ export const ALL_PRODUCTS: Product[] = [
     inStock: true,
     isBestseller: true,
     badge: "Small Batch",
-    images: ["/images/products/strawberry-bliss-jam.jpg"],
+    images: [".webp"],
     relatedSlugs: ["mixed-berry-spread", "mango-magic-spread"],
   },
   {
@@ -320,7 +320,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Alphonso Mango", "Raw Cane Sugar", "Cardamom", "Lemon Juice"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/mango-magic-spread.jpg"],
+    images: [".webp"],
     relatedSlugs: ["strawberry-bliss-jam", "mango-splash"],
   },
   {
@@ -339,7 +339,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Blackberries", "Blueberries", "Raspberries", "Cane Sugar"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/mixed-berry-spread.jpg"],
+    images: [".webp"],
     relatedSlugs: ["strawberry-bliss-jam", "berry-fizz"],
   },
   {
@@ -358,7 +358,7 @@ export const ALL_PRODUCTS: Product[] = [
     ingredients: ["Sweet Oranges", "Lime Peel", "Raw Cane Sugar", "Fruit Pectin"],
     allergens: [],
     inStock: true,
-    images: ["/images/products/citrus-marmalade.jpg"],
+    images: [".webp"],
     relatedSlugs: ["orange-burst", "strawberry-bliss-jam"],
   },
 ];
@@ -385,7 +385,7 @@ export const FEATURED_COLLECTIONS: FeaturedCollection[] = [
       "Thoughtfully packed chocolate fruits, tropical snacks, and spreads ready for birthdays, festive dinners, and thank-you notes.",
     tag: "Curated Gifting",
     href: "/shop/choco-fruits",
-    image: "/images/home/gift-collection.jpg",
+    image: ".webp",
     tone: "orange",
   },
   {
@@ -395,7 +395,7 @@ export const FEATURED_COLLECTIONS: FeaturedCollection[] = [
       "Lightly sparkling mango, orange, and berry refreshments crafted to brighten study breaks and sunny weekends.",
     tag: "Zest Drinks",
     href: "/shop/zest-drinks",
-    image: "/images/home/orange-cooler-pexels.jpg",
+    image: ".webp",
     tone: "green",
   },
 ];
@@ -445,7 +445,7 @@ export const HOME_BLOG_PREVIEWS: BlogPost[] = [
     author: { name: "ZESTORA Editorial", role: "Kitchen Studio" },
     excerpt:
       "From crisp yogurt parfaits to spiced trail mixes, discover playful everyday ways to bring dried mango and berry crisps to your table.",
-    featuredImage: "/images/blog/dried-fruits-guide.jpg",
+    featuredImage: ".webp",
     content: [],
     relatedSlugs: [],
   },
@@ -458,7 +458,7 @@ export const HOME_BLOG_PREVIEWS: BlogPost[] = [
     author: { name: "ZESTORA Editorial", role: "Kitchen Studio" },
     excerpt:
       "Why bright acidity from strawberries and tropical mango makes dark and milk cacao sing — plus tips for building a tasting platter.",
-    featuredImage: "/images/blog/chocolate-fruit-pairing.jpg",
+    featuredImage: ".webp",
     content: [],
     relatedSlugs: [],
   },
@@ -471,7 +471,7 @@ export const HOME_BLOG_PREVIEWS: BlogPost[] = [
     author: { name: "ZESTORA Editorial", role: "Kitchen Studio" },
     excerpt:
       "Chilled glassware, citrus wheels, and sparkling berry coolers: simple hosting ideas for warm Indian afternoons.",
-    featuredImage: "/images/blog/summer-fruit-drinks.jpg",
+    featuredImage: ".webp",
     content: [],
     relatedSlugs: [],
   },

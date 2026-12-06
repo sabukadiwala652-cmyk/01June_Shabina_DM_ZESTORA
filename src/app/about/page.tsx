@@ -76,7 +76,7 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border-subtle bg-surface shadow-card">
                 <Image
-                  src="/images/home/brand-story.jpg"
+                  src="/images/home/brand-story.webp"
                   alt="Bright arrangement of fresh tropical fruits — ripe mangoes, strawberries, blueberries and citrus — the ingredients at the heart of ZESTORA's craft"
                   fill
                   priority

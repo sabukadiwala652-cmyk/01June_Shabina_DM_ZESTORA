@@ -10,7 +10,7 @@ export const ALL_BLOG_POSTS: BlogPost[] = [
     author: { name: "ZESTORA Editorial", role: "Kitchen Studio" },
     excerpt:
       "From crisp yogurt parfaits to spiced trail mixes, discover playful everyday ways to bring dried mango and berry crisps to your table.",
-    featuredImage: "/images/blog/dried-fruits-guide.jpg",
+    featuredImage: ".webp",
     content: [
       "Gently dehydrated and freeze-dried fruits pack all the bright, sun-ripened aroma of peak-season orchards into a crisp or chewy bite that travels effortlessly. While they are hard to beat straight out of the pouch, a few playful pairings can turn everyday meals into something special.",
       "1. Layer into Morning Yogurt Bowls: Crumble Strawberry Crisps over thick Greek yogurt or dahi with toasted oats and a drizzle of honey. The freeze-dried berries rehydrate slightly on contact, releasing a vibrant berry tang.",
@@ -33,7 +33,7 @@ export const ALL_BLOG_POSTS: BlogPost[] = [
     author: { name: "ZESTORA Editorial", role: "Kitchen Studio" },
     excerpt:
       "Why bright acidity from strawberries and tropical mango makes dark and milk cacao sing—plus tips for building a tasting platter.",
-    featuredImage: "/images/blog/chocolate-fruit-pairing.jpg",
+    featuredImage: ".webp",
     content: [
       "Chocolate and fruit have always belonged together, but the magic lies in contrast: rich, lingering cocoa butter balanced against crisp acidity and natural fruit sweetness. When done thoughtfully, neither flavour overpowers the other.",
       "Dark Chocolate (64%–70%) Loves Bright Berries: High-cacao dark chocolate brings deep roasted notes and subtle bitterness. Pairing it with freeze-dried strawberries—like in our Dark Choco Strawberry—cuts through the richness with a clean, sparkling tartness.",
@@ -55,7 +55,7 @@ export const ALL_BLOG_POSTS: BlogPost[] = [
     author: { name: "ZESTORA Editorial", role: "Kitchen Studio" },
     excerpt:
       "Chilled glassware, citrus wheels, and sparkling berry coolers: simple hosting ideas for warm Indian afternoons.",
-    featuredImage: "/images/blog/summer-fruit-drinks.jpg",
+    featuredImage: ".webp",
     content: [
       "When afternoons turn warm, nothing refreshes quite like a cold glass filled with crisp bubbles and real fruit flavour—without heavy syrups or artificial aftertastes.",
       "Chill Everything First: For the cleanest fizz, chill your bottles of Zest Drinks (Mango Splash, Orange Burst, Berry Fizz, or Tropical Cooler) for at least two hours before serving, and pre-chill tall glasses in the freezer for ten minutes.",

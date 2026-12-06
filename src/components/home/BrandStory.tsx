@@ -13,7 +13,7 @@ export function BrandStory() {
           <AnimatedSection className="lg:col-span-6">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border-subtle bg-cream-deep shadow-card">
               <Image
-                src="/images/home/brand-story.jpg"
+                src="/images/home/brand-story.webp"
                 alt="Vibrant arrangement of fresh tropical fruits and berries — mangoes, strawberries, blueberries, and citrus — representing ZESTORA's fruit-first philosophy"
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"

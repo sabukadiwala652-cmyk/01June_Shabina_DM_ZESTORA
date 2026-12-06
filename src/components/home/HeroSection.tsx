@@ -1,15 +1,10 @@
-"use client";
-
 import { ArrowRight, Sparkles } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
 export function HeroSection() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section className="relative overflow-hidden border-b border-border-subtle bg-cream py-12 sm:py-16 lg:py-24">
       {/* Subtle organic background accents */}
@@ -25,12 +20,7 @@ export function HeroSection() {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Editorial Copy */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-6 lg:col-span-6"
-          >
+          <div className="space-y-6 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge tone="orange">
                 <Sparkles className="mr-1.5 h-3 w-3" />
@@ -85,22 +75,18 @@ export function HeroSection() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Hero Photography */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lg:col-span-6"
-          >
+          <div className="relative lg:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border-subtle bg-cream-deep shadow-card-hover sm:aspect-[5/4]">
               <Image
-                src="/images/hero/zestora-hero.jpg"
+                src="/images/hero/zestora-hero.webp"
                 alt="ZESTORA small-batch Indian fruit treats — chocolate-dipped berries, golden mango bites, sparkling coolers, and artisan fruit spreads on a bright table"
                 fill
                 priority
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
+                fetchPriority="high"
+                sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
@@ -119,7 +105,7 @@ export function HeroSection() {
                 Explore
               </ButtonLink>
             </div>
-          </motion.div>
+          </div>
         </div>
       </Container>
     </section>

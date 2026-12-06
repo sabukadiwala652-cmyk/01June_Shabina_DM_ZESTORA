@@ -42,7 +42,7 @@ export function PromoBanner() {
 
               <div className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[380px]">
                 <Image
-                  src="/images/home/gift-collection.jpg"
+                  src="/images/home/gift-collection.webp"
                   alt="Elegant chocolate-dipped strawberry gift box — a perfect ZESTORA curated gifting hamper for birthdays and festive occasions"
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 42vw"

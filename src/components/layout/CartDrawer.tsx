@@ -1,7 +1,6 @@
 "use client";
 
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -13,7 +12,6 @@ const FREE_SHIPPING_THRESHOLD = 499;
 export function CartDrawer() {
   const { items, isOpen, closeCart, updateQuantity, removeItem } =
     useCartStore();
-  const shouldReduceMotion = useReducedMotion();
 
   const subtotal = items.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
@@ -25,37 +23,23 @@ export function CartDrawer() {
   );
   const shippingFee = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 49;
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Shopping cart"
-        >
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
-            onClick={closeCart}
-            className="fixed inset-0 bg-espresso/45 backdrop-blur-[2px]"
-          />
+  if (!isOpen) return null;
 
-          {/* Drawer Panel */}
-          <motion.aside
-            initial={shouldReduceMotion ? { opacity: 0 } : { x: "100%" }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { x: "100%" }}
-            transition={{
-              type: "spring",
-              damping: 30,
-              stiffness: 300,
-            }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col bg-cream shadow-2xl"
-          >
+  return (
+    <div
+      className="fixed inset-0 z-50 flex justify-end"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shopping cart"
+    >
+      {/* Backdrop */}
+      <div
+        onClick={closeCart}
+        className="fixed inset-0 bg-espresso/45 backdrop-blur-[2px]"
+      />
+
+      {/* Drawer Panel */}
+      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-cream shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border-subtle px-6 py-5">
               <div className="flex items-center gap-2.5">
@@ -247,9 +231,7 @@ export function CartDrawer() {
                 </div>
               </div>
             )}
-          </motion.aside>
-        </div>
-      )}
-    </AnimatePresence>
+      </aside>
+    </div>
   );
 }
