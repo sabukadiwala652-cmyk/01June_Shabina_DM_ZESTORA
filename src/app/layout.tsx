@@ -23,12 +23,77 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://zestora-3h3t.onrender.com"),
   title: {
-    default: "ZESTORA — A little more zest in every bite.",
+    default: "ZESTORA — Fruit Snacks, Choco Fruits & Drinks | India",
     template: "%s | ZESTORA",
   },
   description:
-    "Discover delicious fruit-inspired snacks, chocolate-covered fruits, refreshing beverages, and artisanal fruit spreads crafted for life's little moments.",
+    "Shop ZESTORA fruit snacks, choco berry box, golden mango bites, sparkling zest drinks, and small-batch fruit spreads crafted in India.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://zestora-3h3t.onrender.com",
+    siteName: "ZESTORA",
+    title: "ZESTORA — Fruit Snacks, Choco Fruits & Drinks | India",
+    description:
+      "Shop ZESTORA fruit snacks, choco berry box, golden mango bites, sparkling zest drinks, and small-batch fruit spreads crafted in India.",
+    images: [
+      {
+        url: "/images/hero/zestora-hero.webp",
+        width: 1280,
+        height: 1024,
+        alt: "ZESTORA small-batch Indian fruit treats",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ZESTORA — Fruit Snacks, Choco Fruits & Drinks | India",
+    description:
+      "Shop ZESTORA fruit snacks, choco berry box, golden mango bites, sparkling zest drinks, and small-batch fruit spreads crafted in India.",
+    images: ["/images/hero/zestora-hero.webp"],
+  },
+};
+
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zestora-3h3t.onrender.com/#website",
+      url: "https://zestora-3h3t.onrender.com",
+      name: "ZESTORA",
+      description:
+        "Contemporary Indian fruit-inspired snacks, chocolate-covered fruits, sparkling drinks, and small-batch spreads.",
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://zestora-3h3t.onrender.com/#business",
+      name: "ZESTORA",
+      url: "https://zestora-3h3t.onrender.com",
+      image: "https://zestora-3h3t.onrender.com/images/hero/zestora-hero.webp",
+      telephone: "+91 63592 70904",
+      email: "shabinakadiwalaa652@gmail.com",
+      priceRange: "₹89 - ₹399",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "150 Feet Ring Road",
+        addressLocality: "Rajkot",
+        addressRegion: "Gujarat",
+        postalCode: "360005",
+        addressCountry: "IN",
+      },
+      sameAs: [
+        "https://www.instagram.com/shabina_kadiwalaa/",
+        "https://www.facebook.com/profile.php?id=61597172486777",
+        "https://share.google/E0jxumZKA3wOqOIVm",
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -42,6 +107,10 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${dmSans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-cream text-espresso font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
+        />
         <Script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-T7R5R6G4"

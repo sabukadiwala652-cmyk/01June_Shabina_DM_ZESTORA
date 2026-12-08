@@ -6,6 +6,7 @@ import { PromoBanner } from "@/components/home/PromoBanner";
 import { FeaturedCollections } from "@/components/home/FeaturedCollections";
 import { Testimonials } from "@/components/home/Testimonials";
 import { BlogPreview } from "@/components/home/BlogPreview";
+import { HomeFaqSection } from "@/components/home/HomeFaqSection";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
 
 export default function HomePage() {
@@ -19,6 +20,7 @@ export default function HomePage() {
       <FeaturedCollections />
       <Testimonials />
       <BlogPreview />
+      <HomeFaqSection />
       <NewsletterSection />
     </main>
   );

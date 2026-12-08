@@ -1,0 +1,23 @@
+# ZESTORA
+
+> Contemporary Indian fruit-inspired snacks, chocolate-covered fruits, sparkling coolers, and small-batch fruit spreads. (Academic demonstration e-commerce project.)
+
+## Core Pages
+- [Home](https://zestora-3h3t.onrender.com/): Storefront overview, categories, 16-product catalog, brand story, and FAQs.
+- [Shop All](https://zestora-3h3t.onrender.com/shop): Filterable catalog of all 16 products priced in Indian Rupees (₹89–₹399).
+- [About ZESTORA](https://zestora-3h3t.onrender.com/about): Brand philosophy and craft details.
+- [Zestora Journal](https://zestora-3h3t.onrender.com/blog): Editorial articles on dried fruit snacking, chocolate pairings, and summer coolers.
+- [FAQs](https://zestora-3h3t.onrender.com/faq): Answers on products, demo checkout, storage, and support.
+- [Contact Us](https://zestora-3h3t.onrender.com/contact): Enquiry form and location map.
+
+## Product Categories
+- [Choco Fruits](https://zestora-3h3t.onrender.com/shop/choco-fruits): Choco Berry Box, Dark Choco Strawberry, Choco Mango Bites, Berry Choco Crunch.
+- [Fruit Snacks](https://zestora-3h3t.onrender.com/shop/fruit-snacks): Golden Mango Bites, Tropical Fruit Mix, Strawberry Crisps, Pineapple Crunch.
+- [Zest Drinks](https://zestora-3h3t.onrender.com/shop/zest-drinks): Mango Splash, Orange Burst, Berry Fizz, Tropical Cooler.
+- [Fruit Spreads](https://zestora-3h3t.onrender.com/shop/fruit-spreads): Strawberry Bliss Jam, Mango Magic Spread, Mixed Berry Spread, Citrus Marmalade.
+
+## Contact & Policies
+- Location: 150 Feet Ring Road, Rajkot, Gujarat 360005, India
+- Phone: +91 63592 70904
+- [Privacy Policy](https://zestora-3h3t.onrender.com/privacy-policy)
+- [Terms & Conditions](https://zestora-3h3t.onrender.com/terms-and-conditions)

@@ -152,17 +152,17 @@ export function Footer() {
               <p className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                 <a
-                  href="tel:6359270904"
+                  href="tel:+916359270904"
                   className="transition-colors hover:text-orange"
                 >
-                  6359270904
+                  +91 63592 70904
                 </a>
               </p>
               <p className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                 <span>
-                  150feet, ring road, Rajkot, Gujarat · Fictional demonstration
-                  storefront for ZESTORA.
+                  150 Feet Ring Road, Rajkot, Gujarat 360005, India · Fictional
+                  demonstration storefront for ZESTORA.
                 </span>
               </p>
             </div>
