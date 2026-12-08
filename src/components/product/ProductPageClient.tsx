@@ -32,6 +32,7 @@ export function ProductPageClient({
 }: ProductPageClientProps) {
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [imgSrc, setImgSrc] = useState(product.images[0]);
   const addItem = useCartStore((state) => state.addItem);
 
   const handleAdd = () => {
@@ -73,11 +74,12 @@ export function ProductPageClient({
             <div className="relative aspect-square overflow-hidden rounded-3xl border border-border-subtle bg-surface p-4 shadow-card">
               <div className="relative h-full w-full overflow-hidden rounded-2xl bg-cream-deep">
                 <Image
-                  src={product.images[0]}
+                  src={imgSrc}
                   alt={`${product.name} — ${product.shortDescription}`}
                   fill
                   priority
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
+                  onError={() => setImgSrc("/images/hero/zestora-hero.webp")}
                   className="object-cover"
                 />
               </div>

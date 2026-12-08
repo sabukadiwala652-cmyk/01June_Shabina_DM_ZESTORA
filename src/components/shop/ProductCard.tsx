@@ -3,6 +3,7 @@
 import { Plus, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useCartStore } from "@/lib/cart";
@@ -15,6 +16,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const addItem = useCartStore((state) => state.addItem);
+  const [imgSrc, setImgSrc] = useState(product.images[0]);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface p-3.5 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
@@ -23,10 +25,11 @@ export function ProductCard({ product }: ProductCardProps) {
         className="relative aspect-square overflow-hidden rounded-2xl bg-cream-deep"
       >
         <Image
-          src={product.images[0]}
+          src={imgSrc}
           alt={`${product.name} — ${product.shortDescription}`}
           fill
           sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 25vw"
+          onError={() => setImgSrc("/images/hero/zestora-hero.webp")}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {product.badge && (

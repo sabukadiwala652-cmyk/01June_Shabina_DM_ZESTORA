@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { ShopPageClient } from "@/components/shop/ShopPageClient";
 
 export const metadata: Metadata = {
-  title: "Shop All Products",
+  title: "Shop All Fruit Snacks, Choco Fruits & Drinks",
   description:
-    "Browse all ZESTORA products — chocolate-covered fruits, tropical snacks, sparkling drinks, and artisanal fruit spreads. Free shipping over ₹499.",
+    "Browse all 16 ZESTORA products — chocolate-covered fruits, tropical snacks, sparkling drinks, and artisanal fruit spreads. Free shipping over ₹499.",
+  alternates: {
+    canonical: "/shop",
+  },
 };
 
 export default function ShopPage({

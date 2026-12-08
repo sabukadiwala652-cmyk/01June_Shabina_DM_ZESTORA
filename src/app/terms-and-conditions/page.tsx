@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
     "Draft Terms & Conditions for the ZESTORA fictional college project and demonstration e-commerce storefront.",
+  alternates: {
+    canonical: "/terms-and-conditions",
+  },
 };
 
 const TERMS_SECTIONS = [

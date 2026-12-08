@@ -8,9 +8,12 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About ZESTORA — Indian Fruit Snacks & Chocolate Treats",
   description:
     "Discover the story behind ZESTORA — a contemporary Indian fruit-snack brand crafting chocolate-dipped bites, sparkling drinks, and small-batch spreads.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const values = [

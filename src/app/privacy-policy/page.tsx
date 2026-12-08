@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Draft Privacy Policy for the ZESTORA demonstration storefront explaining browser storage, form inputs, and contact details.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 const SECTIONS = [

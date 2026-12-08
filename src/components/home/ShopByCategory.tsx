@@ -27,7 +27,7 @@ export function ShopByCategory() {
             href="/shop"
             className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-espresso underline decoration-orange underline-offset-4 transition-colors hover:text-red"
           >
-            View all 12 treats
+            View all 16 treats
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

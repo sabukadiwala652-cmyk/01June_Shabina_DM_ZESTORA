@@ -31,7 +31,7 @@ export function BestsellerProducts() {
           <SectionHeading
             eyebrow="Most Loved & Full Range"
             title="ZESTORA fruit-inspired favourites"
-            subtitle="Explore all 12 treats across Choco Fruits, Fruit Snacks, Zest Drinks, and Fruit Spreads—ready to drop into your bag."
+            subtitle="Explore all 16 treats across Choco Fruits, Fruit Snacks, Zest Drinks, and Fruit Spreads—ready to drop into your bag."
           />
 
           {/* Interactive Category Filter Pills */}

@@ -30,9 +30,6 @@ export const metadata: Metadata = {
   },
   description:
     "Shop ZESTORA fruit snacks, choco berry box, golden mango bites, sparkling zest drinks, and small-batch fruit spreads crafted in India.",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -71,10 +68,11 @@ const SITE_JSON_LD = {
         "Contemporary Indian fruit-inspired snacks, chocolate-covered fruits, sparkling drinks, and small-batch spreads.",
     },
     {
-      "@type": "LocalBusiness",
+      "@type": ["OnlineStore", "LocalBusiness", "Organization"],
       "@id": "https://zestora-3h3t.onrender.com/#business",
       name: "ZESTORA",
       url: "https://zestora-3h3t.onrender.com",
+      logo: "https://zestora-3h3t.onrender.com/images/hero/zestora-hero.webp",
       image: "https://zestora-3h3t.onrender.com/images/hero/zestora-hero.webp",
       telephone: "+91 63592 70904",
       email: "shabinakadiwalaa652@gmail.com",
