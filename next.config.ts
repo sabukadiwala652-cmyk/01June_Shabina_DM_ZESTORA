@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
     deviceSizes: [360, 480, 640, 750, 828, 1080, 1200],
     imageSizes: [64, 96, 128, 256, 384],
   },
+  async redirects() {
+    return [
+      {
+        source: "/Sitemap.xml",
+        destination: "/sitemap.xml",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
