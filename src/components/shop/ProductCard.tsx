@@ -22,7 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface p-3.5 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
       <Link
         href={`/product/${product.slug}`}
-        className="relative aspect-square overflow-hidden rounded-2xl bg-cream-deep"
+        className="relative block w-full aspect-square overflow-hidden rounded-2xl bg-cream-deep"
       >
         <Image
           src={imgSrc}

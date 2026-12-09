@@ -29,7 +29,7 @@ export function BlogPreview() {
               <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-cream transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="relative aspect-[16/10] overflow-hidden bg-cream-deep"
+                  className="relative block w-full aspect-[16/10] overflow-hidden bg-cream-deep"
                 >
                   <Image
                     src={post.featuredImage}
